@@ -1,0 +1,42 @@
+<?php
+
+namespace App;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Saldo extends Model
+{
+    /**
+     * The database table used by the model.
+     *
+     * @var string
+     */
+    protected $table = 'saldos';
+
+    // Eloquent asume que cada tabla tiene una clave primaria con una columna llamada id.
+    // Si éste no fuera el caso entonces hay que indicar cuál es nuestra clave primaria en la tabla:
+    //protected $primaryKey = 'id';
+
+    //public $timestamps = false;
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array
+     */
+    protected $fillable = [
+        'api_id','saldo'
+    ];
+
+    /**
+     * The attributes excluded from the model's JSON form.
+     *
+     * @var array
+     */
+    protected $hidden = [];
+
+    public function api()
+    {
+        return $this->belongsTo('App\Sistema', 'api_id');
+    }
+}

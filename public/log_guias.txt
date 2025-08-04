@@ -1,0 +1,1232 @@
+{"address_from":{"province":"Nuevo Leon","city":"Monterrey","name":"Carlos Ramirez","zip":"64000","country":"MX","address1":"Bolivar 01","company":"Particular","address2":"La Finca","phone":"5555555555","email":"hola@bennuu.mx","rfc":"FREDDYRFC1234"},"parcels":[{"weight":5,"distance_unit":"CM","mass_unit":"KG","height":10,"width":10,"length":10,"contents":"ropa","product_code_sat":"53102901","type_of":"box"}],"address_to":{"deliver_type":"address","province":"Jalisco","city":"Guadalajara","name":"Freddy Ramirez","zip":"44100","country":"MX","address1":"Michelena 02","company":"Particular","address2":"Guadalajara Centro","phone":"3333333333","email":"hola@bennuu.mx","rfc":"XAXX010101000","reference":"referencia"},"reference_number":"ENV-1748465409101"}Array
+(
+    [status] => 200
+    [pak2go] => stdClass Object
+        (
+            [data] => stdClass Object
+                (
+                    [id] => 73323
+                    [type] => shipments
+                    [attributes] => stdClass Object
+                        (
+                            [status] => WAITING
+                            [created_at] => 2025-05-28T14:50:10.078-06:00
+                            [updated_at] => 2025-05-28T14:50:10.128-06:00
+                            [overweight_status] => PENDING
+                            [overweight_created_at] => 
+                            [overweight] => 0
+                            [overweight_amount] => 0
+                            [kg_sent] => 
+                            [insurance_amount] => 0.0
+                            [insurance_currency] => 
+                            [declared_cost] => 0.0
+                            [ecommerce_source] => 
+                            [ecommerce_order_id] => 
+                            [reference_number] => ENV-1748465409101
+                        )
+
+                    [relationships] => stdClass Object
+                        (
+                            [parcels] => stdClass Object
+                                (
+                                    [data] => Array
+                                        (
+                                            [0] => stdClass Object
+                                                (
+                                                    [id] => 73033
+                                                    [type] => parcels
+                                                )
+
+                                        )
+
+                                )
+
+                            [rates] => stdClass Object
+                                (
+                                    [data] => Array
+                                        (
+                                            [0] => stdClass Object
+                                                (
+                                                    [id] => 436723
+                                                    [type] => rates
+                                                )
+
+                                            [1] => stdClass Object
+                                                (
+                                                    [id] => 436724
+                                                    [type] => rates
+                                                )
+
+                                            [2] => stdClass Object
+                                                (
+                                                    [id] => 436725
+                                                    [type] => rates
+                                                )
+
+                                        )
+
+                                )
+
+                            [address_to] => stdClass Object
+                                (
+                                    [data] => stdClass Object
+                                        (
+                                            [id] => 131917
+                                            [type] => addresses
+                                        )
+
+                                )
+
+                            [address_from] => stdClass Object
+                                (
+                                    [data] => stdClass Object
+                                        (
+                                            [id] => 131916
+                                            [type] => addresses
+                                        )
+
+                                )
+
+                            [labels] => stdClass Object
+                                (
+                                    [data] => Array
+                                        (
+                                        )
+
+                                )
+
+                        )
+
+                )
+
+            [included] => Array
+                (
+                    [0] => stdClass Object
+                        (
+                            [id] => 73033
+                            [type] => parcels
+                            [attributes] => stdClass Object
+                                (
+                                    [length] => 10.0
+                                    [height] => 10.0
+                                    [width] => 10.0
+                                    [weight] => 5.0
+                                    [mass_unit] => KG
+                                    [distance_unit] => CM
+                                )
+
+                        )
+
+                    [1] => stdClass Object
+                        (
+                            [id] => 436723
+                            [type] => rates
+                            [attributes] => stdClass Object
+                                (
+                                    [created_at] => 2025-05-28T14:50:10.184-06:00
+                                    [updated_at] => 2025-05-28T14:50:10.184-06:00
+                                    [amount_local] => 192.48
+                                    [currency_local] => MXN
+                                    [provider] => DHL
+                                    [service_level_name] => DHL Terrestre Zona 4
+                                    [service_level_code] => STANDARD_Z4
+                                    [additional_services] => Array
+                                        (
+                                        )
+
+                                    [service_level_terms] => 
+                                    [days] => 1
+                                    [duration_terms] => 
+                                    [zone] => 
+                                    [arrives_by] => 
+                                    [out_of_area] => 
+                                    [out_of_area_pricing] => 0.0
+                                    [total_pricing] => 223.28
+                                )
+
+                        )
+
+                    [2] => stdClass Object
+                        (
+                            [id] => 436724
+                            [type] => rates
+                            [attributes] => stdClass Object
+                                (
+                                    [created_at] => 2025-05-28T14:50:10.188-06:00
+                                    [updated_at] => 2025-05-28T14:50:10.188-06:00
+                                    [amount_local] => 192.48
+                                    [currency_local] => MXN
+                                    [provider] => DHL
+                                    [service_level_name] => DHL Terrestre Especial Zona 4
+                                    [service_level_code] => STANDARD_SPECIAL_Z4
+                                    [additional_services] => Array
+                                        (
+                                        )
+
+                                    [service_level_terms] => 
+                                    [days] => 1
+                                    [duration_terms] => 
+                                    [zone] => 
+                                    [arrives_by] => 
+                                    [out_of_area] => 
+                                    [out_of_area_pricing] => 0.0
+                                    [total_pricing] => 223.28
+                                )
+
+                        )
+
+                    [3] => stdClass Object
+                        (
+                            [id] => 436725
+                            [type] => rates
+                            [attributes] => stdClass Object
+                                (
+                                    [created_at] => 2025-05-28T14:50:10.278-06:00
+                                    [updated_at] => 2025-05-28T14:50:10.278-06:00
+                                    [amount_local] => 164.58
+                                    [currency_local] => MXN
+                                    [provider] => PAQUETEXPRESS
+                                    [service_level_name] => Nacional Zona 2
+                                    [service_level_code] => STANDARD_Z2
+                                    [additional_services] => Array
+                                        (
+                                        )
+
+                                    [service_level_terms] => 
+                                    [days] => 5
+                                    [duration_terms] => 
+                                    [zone] => 
+                                    [arrives_by] => 
+                                    [out_of_area] => 
+                                    [out_of_area_pricing] => 0.0
+                                    [total_pricing] => 190.91
+                                )
+
+                        )
+
+                    [4] => stdClass Object
+                        (
+                            [id] => 131917
+                            [type] => addresses
+                            [attributes] => stdClass Object
+                                (
+                                    [name] => Freddy Ramirez
+                                    [company] => Particular
+                                    [rfc] => XAXX010101000
+                                    [address1] => Michelena 02
+                                    [address2] => Guadalajara Centro
+                                    [city] => Guadalajara
+                                    [province] => Jalisco
+                                    [zip] => 44100
+                                    [country] => MX
+                                    [phone] => 3333333333
+                                    [email] => hola@bennuu.mx
+                                    [created_at] => 2025-05-28T14:50:10.075-06:00
+                                    [updated_at] => 2025-05-28T14:50:10.075-06:00
+                                    [reference] => referencia
+                                    [province_code] => JA
+                                    [contents] => 
+                                )
+
+                        )
+
+                    [5] => stdClass Object
+                        (
+                            [id] => 131916
+                            [type] => addresses
+                            [attributes] => stdClass Object
+                                (
+                                    [name] => Carlos Ramirez
+                                    [company] => Particular
+                                    [rfc] => FREDDYRFC1234
+                                    [address1] => Bolivar 01
+                                    [address2] => La Finca
+                                    [city] => Monterrey
+                                    [province] => Nuevo León
+                                    [zip] => 64000
+                                    [country] => MX
+                                    [phone] => 5555555555
+                                    [email] => hola@bennuu.mx
+                                    [created_at] => 2025-05-28T14:50:10.062-06:00
+                                    [updated_at] => 2025-05-28T14:50:10.062-06:00
+                                    [reference] => 
+                                    [province_code] => NL
+                                    [contents] => 
+                                )
+
+                        )
+
+                )
+
+        )
+
+)
+{"rate_id":"436725","reference_number":"PDF"}{"address_from":{"province":"Nuevo Leon","city":"Monterrey","name":"Carlos Ramirez","zip":"64000","country":"MX","address1":"Bolivar 01","company":"Particular","address2":"La Finca","phone":"5555555555","email":"hola@bennuu.mx","rfc":"FREDDYRFC1234"},"parcels":[{"weight":5,"distance_unit":"CM","mass_unit":"KG","height":10,"width":10,"length":10,"contents":"ropa","product_code_sat":"53102901","type_of":"box"}],"address_to":{"deliver_type":"address","province":"Jalisco","city":"Guadalajara","name":"Freddy Ramirez","zip":"44100","country":"MX","address1":"Michelena 02","company":"Particular","address2":"Guadalajara Centro","phone":"3333333333","email":"hola@bennuu.mx","rfc":"XAXX010101000","reference":"Casa verde"},"reference_number":"ENV-1748465653892"}Array
+(
+    [status] => 200
+    [pak2go] => stdClass Object
+        (
+            [data] => stdClass Object
+                (
+                    [id] => 73324
+                    [type] => shipments
+                    [attributes] => stdClass Object
+                        (
+                            [status] => WAITING
+                            [created_at] => 2025-05-28T14:54:14.921-06:00
+                            [updated_at] => 2025-05-28T14:54:14.967-06:00
+                            [overweight_status] => PENDING
+                            [overweight_created_at] => 
+                            [overweight] => 0
+                            [overweight_amount] => 0
+                            [kg_sent] => 
+                            [insurance_amount] => 0.0
+                            [insurance_currency] => 
+                            [declared_cost] => 0.0
+                            [ecommerce_source] => 
+                            [ecommerce_order_id] => 
+                            [reference_number] => ENV-1748465653892
+                        )
+
+                    [relationships] => stdClass Object
+                        (
+                            [parcels] => stdClass Object
+                                (
+                                    [data] => Array
+                                        (
+                                            [0] => stdClass Object
+                                                (
+                                                    [id] => 73034
+                                                    [type] => parcels
+                                                )
+
+                                        )
+
+                                )
+
+                            [rates] => stdClass Object
+                                (
+                                    [data] => Array
+                                        (
+                                            [0] => stdClass Object
+                                                (
+                                                    [id] => 436726
+                                                    [type] => rates
+                                                )
+
+                                            [1] => stdClass Object
+                                                (
+                                                    [id] => 436727
+                                                    [type] => rates
+                                                )
+
+                                            [2] => stdClass Object
+                                                (
+                                                    [id] => 436728
+                                                    [type] => rates
+                                                )
+
+                                        )
+
+                                )
+
+                            [address_to] => stdClass Object
+                                (
+                                    [data] => stdClass Object
+                                        (
+                                            [id] => 131919
+                                            [type] => addresses
+                                        )
+
+                                )
+
+                            [address_from] => stdClass Object
+                                (
+                                    [data] => stdClass Object
+                                        (
+                                            [id] => 131918
+                                            [type] => addresses
+                                        )
+
+                                )
+
+                            [labels] => stdClass Object
+                                (
+                                    [data] => Array
+                                        (
+                                        )
+
+                                )
+
+                        )
+
+                )
+
+            [included] => Array
+                (
+                    [0] => stdClass Object
+                        (
+                            [id] => 73034
+                            [type] => parcels
+                            [attributes] => stdClass Object
+                                (
+                                    [length] => 10.0
+                                    [height] => 10.0
+                                    [width] => 10.0
+                                    [weight] => 5.0
+                                    [mass_unit] => KG
+                                    [distance_unit] => CM
+                                )
+
+                        )
+
+                    [1] => stdClass Object
+                        (
+                            [id] => 436726
+                            [type] => rates
+                            [attributes] => stdClass Object
+                                (
+                                    [created_at] => 2025-05-28T14:54:15.044-06:00
+                                    [updated_at] => 2025-05-28T14:54:15.044-06:00
+                                    [amount_local] => 192.48
+                                    [currency_local] => MXN
+                                    [provider] => DHL
+                                    [service_level_name] => DHL Terrestre Zona 4
+                                    [service_level_code] => STANDARD_Z4
+                                    [additional_services] => Array
+                                        (
+                                        )
+
+                                    [service_level_terms] => 
+                                    [days] => 1
+                                    [duration_terms] => 
+                                    [zone] => 
+                                    [arrives_by] => 
+                                    [out_of_area] => 
+                                    [out_of_area_pricing] => 0.0
+                                    [total_pricing] => 223.28
+                                )
+
+                        )
+
+                    [2] => stdClass Object
+                        (
+                            [id] => 436727
+                            [type] => rates
+                            [attributes] => stdClass Object
+                                (
+                                    [created_at] => 2025-05-28T14:54:15.054-06:00
+                                    [updated_at] => 2025-05-28T14:54:15.054-06:00
+                                    [amount_local] => 192.48
+                                    [currency_local] => MXN
+                                    [provider] => DHL
+                                    [service_level_name] => DHL Terrestre Especial Zona 4
+                                    [service_level_code] => STANDARD_SPECIAL_Z4
+                                    [additional_services] => Array
+                                        (
+                                        )
+
+                                    [service_level_terms] => 
+                                    [days] => 1
+                                    [duration_terms] => 
+                                    [zone] => 
+                                    [arrives_by] => 
+                                    [out_of_area] => 
+                                    [out_of_area_pricing] => 0.0
+                                    [total_pricing] => 223.28
+                                )
+
+                        )
+
+                    [3] => stdClass Object
+                        (
+                            [id] => 436728
+                            [type] => rates
+                            [attributes] => stdClass Object
+                                (
+                                    [created_at] => 2025-05-28T14:54:15.145-06:00
+                                    [updated_at] => 2025-05-28T14:54:15.145-06:00
+                                    [amount_local] => 164.58
+                                    [currency_local] => MXN
+                                    [provider] => PAQUETEXPRESS
+                                    [service_level_name] => Nacional Zona 2
+                                    [service_level_code] => STANDARD_Z2
+                                    [additional_services] => Array
+                                        (
+                                        )
+
+                                    [service_level_terms] => 
+                                    [days] => 5
+                                    [duration_terms] => 
+                                    [zone] => 
+                                    [arrives_by] => 
+                                    [out_of_area] => 
+                                    [out_of_area_pricing] => 0.0
+                                    [total_pricing] => 190.91
+                                )
+
+                        )
+
+                    [4] => stdClass Object
+                        (
+                            [id] => 131919
+                            [type] => addresses
+                            [attributes] => stdClass Object
+                                (
+                                    [name] => Freddy Ramirez
+                                    [company] => Particular
+                                    [rfc] => XAXX010101000
+                                    [address1] => Michelena 02
+                                    [address2] => Guadalajara Centro
+                                    [city] => Guadalajara
+                                    [province] => Jalisco
+                                    [zip] => 44100
+                                    [country] => MX
+                                    [phone] => 3333333333
+                                    [email] => hola@bennuu.mx
+                                    [created_at] => 2025-05-28T14:54:14.918-06:00
+                                    [updated_at] => 2025-05-28T14:54:14.918-06:00
+                                    [reference] => Casa verde
+                                    [province_code] => JA
+                                    [contents] => 
+                                )
+
+                        )
+
+                    [5] => stdClass Object
+                        (
+                            [id] => 131918
+                            [type] => addresses
+                            [attributes] => stdClass Object
+                                (
+                                    [name] => Carlos Ramirez
+                                    [company] => Particular
+                                    [rfc] => FREDDYRFC1234
+                                    [address1] => Bolivar 01
+                                    [address2] => La Finca
+                                    [city] => Monterrey
+                                    [province] => Nuevo León
+                                    [zip] => 64000
+                                    [country] => MX
+                                    [phone] => 5555555555
+                                    [email] => hola@bennuu.mx
+                                    [created_at] => 2025-05-28T14:54:14.913-06:00
+                                    [updated_at] => 2025-05-28T14:54:14.913-06:00
+                                    [reference] => 
+                                    [province_code] => NL
+                                    [contents] => 
+                                )
+
+                        )
+
+                )
+
+        )
+
+)
+{"rate_id":"436727","reference_number":"PDF"}Array
+(
+    [status] => 200
+    [pak2go] => stdClass Object
+        (
+            [data] => stdClass Object
+                (
+                    [id] => 18335
+                    [type] => labels
+                    [attributes] => stdClass Object
+                        (
+                            [created_at] => 2025-05-28T14:54:17.477-06:00
+                            [updated_at] => 2025-05-28T14:54:17.477-06:00
+                            [status] => 
+                            [tracking_number] => 2230743362
+                            [tracking_status] => 
+                            [label_url] => https://pak-digital-sandbox.s3.us-west-2.amazonaws.com/uploads/label/label_file/18335/fdd67e2a-6c84-430a-a95e-3ddbf0f4479f.pdf
+                            [tracking_url_provider] => https://mydhl.express.dhl/mx/es/tracking.html#/results?id=2230743362
+                            [rate_id] => 436727
+                            [label_urls_png] => Array
+                                (
+                                    [0] => https://pak-sandbox.pak2go.digital/v1/labels/18335.png?page=1
+                                    [1] => https://pak-sandbox.pak2go.digital/v1/labels/18335.png?page=2
+                                )
+
+                            [label_urls_zpl] => Array
+                                (
+                                    [0] => https://pak-sandbox.pak2go.digital/v1/labels/18335.zpl?page=1
+                                    [1] => https://pak-sandbox.pak2go.digital/v1/labels/18335.zpl?page=2
+                                )
+
+                            [additional_number] => 
+                            [international_invoice_url] => 
+                        )
+
+                )
+
+        )
+
+)
+stdClass Object
+(
+    [data] => stdClass Object
+        (
+            [id] => 73332
+            [type] => shipments
+            [attributes] => stdClass Object
+                (
+                    [status] => WAITING
+                    [created_at] => 2025-05-30T12:28:06.923-06:00
+                    [updated_at] => 2025-05-30T12:28:06.984-06:00
+                    [overweight_status] => PENDING
+                    [overweight_created_at] => 
+                    [overweight] => 0
+                    [overweight_amount] => 0
+                    [kg_sent] => 
+                    [insurance_amount] => 0.0
+                    [insurance_currency] => 
+                    [declared_cost] => 0.0
+                    [ecommerce_source] => 
+                    [ecommerce_order_id] => 
+                    [reference_number] => ENV-1748629685884
+                )
+
+            [relationships] => stdClass Object
+                (
+                    [parcels] => stdClass Object
+                        (
+                            [data] => Array
+                                (
+                                    [0] => stdClass Object
+                                        (
+                                            [id] => 73040
+                                            [type] => parcels
+                                        )
+
+                                )
+
+                        )
+
+                    [rates] => stdClass Object
+                        (
+                            [data] => Array
+                                (
+                                    [0] => stdClass Object
+                                        (
+                                            [id] => 436753
+                                            [type] => rates
+                                        )
+
+                                    [1] => stdClass Object
+                                        (
+                                            [id] => 436754
+                                            [type] => rates
+                                        )
+
+                                    [2] => stdClass Object
+                                        (
+                                            [id] => 436755
+                                            [type] => rates
+                                        )
+
+                                    [3] => stdClass Object
+                                        (
+                                            [id] => 436756
+                                            [type] => rates
+                                        )
+
+                                )
+
+                        )
+
+                    [address_to] => stdClass Object
+                        (
+                            [data] => stdClass Object
+                                (
+                                    [id] => 131939
+                                    [type] => addresses
+                                )
+
+                        )
+
+                    [address_from] => stdClass Object
+                        (
+                            [data] => stdClass Object
+                                (
+                                    [id] => 131938
+                                    [type] => addresses
+                                )
+
+                        )
+
+                    [labels] => stdClass Object
+                        (
+                            [data] => Array
+                                (
+                                )
+
+                        )
+
+                )
+
+        )
+
+    [included] => Array
+        (
+            [0] => stdClass Object
+                (
+                    [id] => 73040
+                    [type] => parcels
+                    [attributes] => stdClass Object
+                        (
+                            [length] => 20.0
+                            [height] => 10.0
+                            [width] => 10.0
+                            [weight] => 3.0
+                            [mass_unit] => KG
+                            [distance_unit] => CM
+                        )
+
+                )
+
+            [1] => stdClass Object
+                (
+                    [id] => 436753
+                    [type] => rates
+                    [attributes] => stdClass Object
+                        (
+                            [created_at] => 2025-05-30T12:28:07.030-06:00
+                            [updated_at] => 2025-05-30T12:28:07.030-06:00
+                            [amount_local] => 203.61
+                            [currency_local] => MXN
+                            [provider] => ESTAFETA
+                            [service_level_name] => Terrestre Zona 4
+                            [service_level_code] => ESTAFETA_STANDARD_Z4
+                            [additional_services] => Array
+                                (
+                                )
+
+                            [service_level_terms] => 
+                            [days] => 5
+                            [duration_terms] => 
+                            [zone] => 
+                            [arrives_by] => 
+                            [out_of_area] => 
+                            [out_of_area_pricing] => 0.0
+                            [total_pricing] => 236.19
+                        )
+
+                )
+
+            [2] => stdClass Object
+                (
+                    [id] => 436754
+                    [type] => rates
+                    [attributes] => stdClass Object
+                        (
+                            [created_at] => 2025-05-30T12:28:07.081-06:00
+                            [updated_at] => 2025-05-30T12:28:07.081-06:00
+                            [amount_local] => 192.48
+                            [currency_local] => MXN
+                            [provider] => DHL
+                            [service_level_name] => DHL Terrestre Zona 5
+                            [service_level_code] => STANDARD_Z5
+                            [additional_services] => Array
+                                (
+                                )
+
+                            [service_level_terms] => 
+                            [days] => 4
+                            [duration_terms] => 
+                            [zone] => 
+                            [arrives_by] => 
+                            [out_of_area] => 
+                            [out_of_area_pricing] => 0.0
+                            [total_pricing] => 223.28
+                        )
+
+                )
+
+            [3] => stdClass Object
+                (
+                    [id] => 436755
+                    [type] => rates
+                    [attributes] => stdClass Object
+                        (
+                            [created_at] => 2025-05-30T12:28:07.085-06:00
+                            [updated_at] => 2025-05-30T12:28:07.085-06:00
+                            [amount_local] => 192.48
+                            [currency_local] => MXN
+                            [provider] => DHL
+                            [service_level_name] => DHL Terrestre Especial Zona 5
+                            [service_level_code] => STANDARD_SPECIAL_Z5
+                            [additional_services] => Array
+                                (
+                                )
+
+                            [service_level_terms] => 
+                            [days] => 4
+                            [duration_terms] => 
+                            [zone] => 
+                            [arrives_by] => 
+                            [out_of_area] => 
+                            [out_of_area_pricing] => 0.0
+                            [total_pricing] => 223.28
+                        )
+
+                )
+
+            [4] => stdClass Object
+                (
+                    [id] => 436756
+                    [type] => rates
+                    [attributes] => stdClass Object
+                        (
+                            [created_at] => 2025-05-30T12:28:07.152-06:00
+                            [updated_at] => 2025-05-30T12:28:07.152-06:00
+                            [amount_local] => 171.1
+                            [currency_local] => MXN
+                            [provider] => PAQUETEXPRESS
+                            [service_level_name] => Nacional Zona 4
+                            [service_level_code] => STANDARD_Z4
+                            [additional_services] => Array
+                                (
+                                )
+
+                            [service_level_terms] => 
+                            [days] => 5
+                            [duration_terms] => 
+                            [zone] => 
+                            [arrives_by] => 
+                            [out_of_area] => 
+                            [out_of_area_pricing] => 0.0
+                            [total_pricing] => 198.48
+                        )
+
+                )
+
+            [5] => stdClass Object
+                (
+                    [id] => 131939
+                    [type] => addresses
+                    [attributes] => stdClass Object
+                        (
+                            [name] => LUPITA LOPEZ
+                            [company] => CERVEZAS CUAHTEMOC
+                            [rfc] => XAXX010101000
+                            [address1] => SIN NUMERO 600
+                            [address2] => Zona Centro
+                            [city] => Tijuana
+                            [province] => Baja California
+                            [zip] => 22000
+                            [country] => MX
+                            [phone] => 6677182311
+                            [email] => hola@bennuu.mx
+                            [created_at] => 2025-05-30T12:28:06.919-06:00
+                            [updated_at] => 2025-05-30T12:28:06.919-06:00
+                            [reference] => FRENTE ABARROTE
+                            [province_code] => BC
+                            [contents] => 
+                        )
+
+                )
+
+            [6] => stdClass Object
+                (
+                    [id] => 131938
+                    [type] => addresses
+                    [attributes] => stdClass Object
+                        (
+                            [name] => CARLOS LOPEZ
+                            [company] => CANADIAN
+                            [rfc] => FREDDYRFC1234
+                            [address1] => CONOCIDA SN
+                            [address2] => Iberica
+                            [city] => Culiacán
+                            [province] => Sinaloa
+                            [zip] => 80197
+                            [country] => MX
+                            [phone] => 6677600500
+                            [email] => hola@bennuu.mx
+                            [created_at] => 2025-05-30T12:28:06.906-06:00
+                            [updated_at] => 2025-05-30T12:28:06.906-06:00
+                            [reference] => 
+                            [province_code] => SI
+                            [contents] => 
+                        )
+
+                )
+
+        )
+
+)
+Array
+(
+    [status] => 200
+    [pak2go] => stdClass Object
+        (
+            [data] => stdClass Object
+                (
+                    [id] => 73332
+                    [type] => shipments
+                    [attributes] => stdClass Object
+                        (
+                            [status] => WAITING
+                            [created_at] => 2025-05-30T12:28:06.923-06:00
+                            [updated_at] => 2025-05-30T12:28:06.984-06:00
+                            [overweight_status] => PENDING
+                            [overweight_created_at] => 
+                            [overweight] => 0
+                            [overweight_amount] => 0
+                            [kg_sent] => 
+                            [insurance_amount] => 0.0
+                            [insurance_currency] => 
+                            [declared_cost] => 0.0
+                            [ecommerce_source] => 
+                            [ecommerce_order_id] => 
+                            [reference_number] => ENV-1748629685884
+                        )
+
+                    [relationships] => stdClass Object
+                        (
+                            [parcels] => stdClass Object
+                                (
+                                    [data] => Array
+                                        (
+                                            [0] => stdClass Object
+                                                (
+                                                    [id] => 73040
+                                                    [type] => parcels
+                                                )
+
+                                        )
+
+                                )
+
+                            [rates] => stdClass Object
+                                (
+                                    [data] => Array
+                                        (
+                                            [0] => stdClass Object
+                                                (
+                                                    [id] => 436753
+                                                    [type] => rates
+                                                )
+
+                                            [1] => stdClass Object
+                                                (
+                                                    [id] => 436754
+                                                    [type] => rates
+                                                )
+
+                                            [2] => stdClass Object
+                                                (
+                                                    [id] => 436755
+                                                    [type] => rates
+                                                )
+
+                                            [3] => stdClass Object
+                                                (
+                                                    [id] => 436756
+                                                    [type] => rates
+                                                )
+
+                                        )
+
+                                )
+
+                            [address_to] => stdClass Object
+                                (
+                                    [data] => stdClass Object
+                                        (
+                                            [id] => 131939
+                                            [type] => addresses
+                                        )
+
+                                )
+
+                            [address_from] => stdClass Object
+                                (
+                                    [data] => stdClass Object
+                                        (
+                                            [id] => 131938
+                                            [type] => addresses
+                                        )
+
+                                )
+
+                            [labels] => stdClass Object
+                                (
+                                    [data] => Array
+                                        (
+                                        )
+
+                                )
+
+                        )
+
+                )
+
+            [included] => Array
+                (
+                    [0] => stdClass Object
+                        (
+                            [id] => 73040
+                            [type] => parcels
+                            [attributes] => stdClass Object
+                                (
+                                    [length] => 20.0
+                                    [height] => 10.0
+                                    [width] => 10.0
+                                    [weight] => 3.0
+                                    [mass_unit] => KG
+                                    [distance_unit] => CM
+                                )
+
+                        )
+
+                    [1] => stdClass Object
+                        (
+                            [id] => 436753
+                            [type] => rates
+                            [attributes] => stdClass Object
+                                (
+                                    [created_at] => 2025-05-30T12:28:07.030-06:00
+                                    [updated_at] => 2025-05-30T12:28:07.030-06:00
+                                    [amount_local] => 203.61
+                                    [currency_local] => MXN
+                                    [provider] => ESTAFETA
+                                    [service_level_name] => Terrestre Zona 4
+                                    [service_level_code] => ESTAFETA_STANDARD_Z4
+                                    [additional_services] => Array
+                                        (
+                                        )
+
+                                    [service_level_terms] => 
+                                    [days] => 5
+                                    [duration_terms] => 
+                                    [zone] => 
+                                    [arrives_by] => 
+                                    [out_of_area] => 
+                                    [out_of_area_pricing] => 0.0
+                                    [total_pricing] => 236.19
+                                )
+
+                        )
+
+                    [2] => stdClass Object
+                        (
+                            [id] => 436754
+                            [type] => rates
+                            [attributes] => stdClass Object
+                                (
+                                    [created_at] => 2025-05-30T12:28:07.081-06:00
+                                    [updated_at] => 2025-05-30T12:28:07.081-06:00
+                                    [amount_local] => 192.48
+                                    [currency_local] => MXN
+                                    [provider] => DHL
+                                    [service_level_name] => DHL Terrestre Zona 5
+                                    [service_level_code] => STANDARD_Z5
+                                    [additional_services] => Array
+                                        (
+                                        )
+
+                                    [service_level_terms] => 
+                                    [days] => 4
+                                    [duration_terms] => 
+                                    [zone] => 
+                                    [arrives_by] => 
+                                    [out_of_area] => 
+                                    [out_of_area_pricing] => 0.0
+                                    [total_pricing] => 223.28
+                                )
+
+                        )
+
+                    [3] => stdClass Object
+                        (
+                            [id] => 436755
+                            [type] => rates
+                            [attributes] => stdClass Object
+                                (
+                                    [created_at] => 2025-05-30T12:28:07.085-06:00
+                                    [updated_at] => 2025-05-30T12:28:07.085-06:00
+                                    [amount_local] => 192.48
+                                    [currency_local] => MXN
+                                    [provider] => DHL
+                                    [service_level_name] => DHL Terrestre Especial Zona 5
+                                    [service_level_code] => STANDARD_SPECIAL_Z5
+                                    [additional_services] => Array
+                                        (
+                                        )
+
+                                    [service_level_terms] => 
+                                    [days] => 4
+                                    [duration_terms] => 
+                                    [zone] => 
+                                    [arrives_by] => 
+                                    [out_of_area] => 
+                                    [out_of_area_pricing] => 0.0
+                                    [total_pricing] => 223.28
+                                )
+
+                        )
+
+                    [4] => stdClass Object
+                        (
+                            [id] => 436756
+                            [type] => rates
+                            [attributes] => stdClass Object
+                                (
+                                    [created_at] => 2025-05-30T12:28:07.152-06:00
+                                    [updated_at] => 2025-05-30T12:28:07.152-06:00
+                                    [amount_local] => 171.1
+                                    [currency_local] => MXN
+                                    [provider] => PAQUETEXPRESS
+                                    [service_level_name] => Nacional Zona 4
+                                    [service_level_code] => STANDARD_Z4
+                                    [additional_services] => Array
+                                        (
+                                        )
+
+                                    [service_level_terms] => 
+                                    [days] => 5
+                                    [duration_terms] => 
+                                    [zone] => 
+                                    [arrives_by] => 
+                                    [out_of_area] => 
+                                    [out_of_area_pricing] => 0.0
+                                    [total_pricing] => 198.48
+                                )
+
+                        )
+
+                    [5] => stdClass Object
+                        (
+                            [id] => 131939
+                            [type] => addresses
+                            [attributes] => stdClass Object
+                                (
+                                    [name] => LUPITA LOPEZ
+                                    [company] => CERVEZAS CUAHTEMOC
+                                    [rfc] => XAXX010101000
+                                    [address1] => SIN NUMERO 600
+                                    [address2] => Zona Centro
+                                    [city] => Tijuana
+                                    [province] => Baja California
+                                    [zip] => 22000
+                                    [country] => MX
+                                    [phone] => 6677182311
+                                    [email] => hola@bennuu.mx
+                                    [created_at] => 2025-05-30T12:28:06.919-06:00
+                                    [updated_at] => 2025-05-30T12:28:06.919-06:00
+                                    [reference] => FRENTE ABARROTE
+                                    [province_code] => BC
+                                    [contents] => 
+                                )
+
+                        )
+
+                    [6] => stdClass Object
+                        (
+                            [id] => 131938
+                            [type] => addresses
+                            [attributes] => stdClass Object
+                                (
+                                    [name] => CARLOS LOPEZ
+                                    [company] => CANADIAN
+                                    [rfc] => FREDDYRFC1234
+                                    [address1] => CONOCIDA SN
+                                    [address2] => Iberica
+                                    [city] => Culiacán
+                                    [province] => Sinaloa
+                                    [zip] => 80197
+                                    [country] => MX
+                                    [phone] => 6677600500
+                                    [email] => hola@bennuu.mx
+                                    [created_at] => 2025-05-30T12:28:06.906-06:00
+                                    [updated_at] => 2025-05-30T12:28:06.906-06:00
+                                    [reference] => 
+                                    [province_code] => SI
+                                    [contents] => 
+                                )
+
+                        )
+
+                )
+
+        )
+
+)
+stdClass Object
+(
+    [data] => stdClass Object
+        (
+            [id] => 18337
+            [type] => labels
+            [attributes] => stdClass Object
+                (
+                    [created_at] => 2025-05-30T12:28:10.487-06:00
+                    [updated_at] => 2025-05-30T12:28:10.487-06:00
+                    [status] => 
+                    [tracking_number] => 7420089552
+                    [tracking_status] => 
+                    [label_url] => https://pak-digital-sandbox.s3.us-west-2.amazonaws.com/uploads/label/label_file/18337/37553f3b-40ef-4bbe-8f1c-be098f101350.pdf
+                    [tracking_url_provider] => https://mydhl.express.dhl/mx/es/tracking.html#/results?id=7420089552
+                    [rate_id] => 436754
+                    [label_urls_png] => Array
+                        (
+                            [0] => https://pak-sandbox.pak2go.digital/v1/labels/18337.png?page=1
+                            [1] => https://pak-sandbox.pak2go.digital/v1/labels/18337.png?page=2
+                        )
+
+                    [label_urls_zpl] => Array
+                        (
+                            [0] => https://pak-sandbox.pak2go.digital/v1/labels/18337.zpl?page=1
+                            [1] => https://pak-sandbox.pak2go.digital/v1/labels/18337.zpl?page=2
+                        )
+
+                    [additional_number] => 
+                    [international_invoice_url] => 
+                )
+
+        )
+
+)
+Array
+(
+    [status] => 200
+    [pak2go] => stdClass Object
+        (
+            [data] => stdClass Object
+                (
+                    [id] => 18337
+                    [type] => labels
+                    [attributes] => stdClass Object
+                        (
+                            [created_at] => 2025-05-30T12:28:10.487-06:00
+                            [updated_at] => 2025-05-30T12:28:10.487-06:00
+                            [status] => 
+                            [tracking_number] => 7420089552
+                            [tracking_status] => 
+                            [label_url] => https://pak-digital-sandbox.s3.us-west-2.amazonaws.com/uploads/label/label_file/18337/37553f3b-40ef-4bbe-8f1c-be098f101350.pdf
+                            [tracking_url_provider] => https://mydhl.express.dhl/mx/es/tracking.html#/results?id=7420089552
+                            [rate_id] => 436754
+                            [label_urls_png] => Array
+                                (
+                                    [0] => https://pak-sandbox.pak2go.digital/v1/labels/18337.png?page=1
+                                    [1] => https://pak-sandbox.pak2go.digital/v1/labels/18337.png?page=2
+                                )
+
+                            [label_urls_zpl] => Array
+                                (
+                                    [0] => https://pak-sandbox.pak2go.digital/v1/labels/18337.zpl?page=1
+                                    [1] => https://pak-sandbox.pak2go.digital/v1/labels/18337.zpl?page=2
+                                )
+
+                            [additional_number] => 
+                            [international_invoice_url] => 
+                        )
+
+                )
+
+        )
+
+)
