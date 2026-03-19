@@ -64,8 +64,8 @@ class User extends Model implements AuthenticatableContract,
         //comision sobres/cajas
         //comision2 pallets
 
-        //tipo_comision fijo o porcentaje
-        //tipo_comision2 fijo o porcentaje
+        //tipo_comision fijo, porcentaje, adicional
+        //tipo_comision2 fijo, porcentaje, adicional
 
         //pass_config pass para operaciones del admin
 

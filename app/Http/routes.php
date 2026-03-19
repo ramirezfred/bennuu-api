@@ -207,6 +207,15 @@ Route::group(  ['middleware' =>'cors'], function(){
         Route::delete('/paquetes_prepagados/{id}','PaquetesPrepagadosController@destroy');
         Route::get('/paquetes_prepagados/mis/paquetes','PaquetesPrepagadosController@misPaquetes');
 
+        //----Pruebas AvisoController
+        Route::get('/avisos', 'AvisoController@index');
+        Route::post('/avisos', 'AvisoController@store');
+        Route::get('/avisos/{id}', 'AvisoController@show');
+        Route::put('/avisos/{id}', 'AvisoController@update');
+        Route::delete('/avisos/{id}', 'AvisoController@destroy');
+        Route::get('/avisos/cliente/vigentes', 'AvisoController@vigentes');
+        Route::post('/avisos/store_archivo', 'AvisoController@storeArchivo');
+
 
     });
 

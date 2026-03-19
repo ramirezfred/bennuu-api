@@ -95,8 +95,8 @@ class UsuarioController extends Controller
         //$usuario->eliminado = $eliminado;
         $usuario->comision = 7;
         $usuario->comision2 = 7;
-        $usuario->tipo_comision = 'fijo';
-        $usuario->tipo_comision2 = 'fijo';
+        $usuario->tipo_comision = 'adicional';
+        $usuario->tipo_comision2 = 'adicional';
 
         if($usuario->save()){
 
@@ -870,7 +870,7 @@ class UsuarioController extends Controller
             $bandera=true;
         }
 
-        if ($tipo_comision == 'fijo' || $tipo_comision == 'porcentaje')
+        if ($tipo_comision == 'fijo' || $tipo_comision == 'porcentaje' || $tipo_comision == 'adicional')
         {
             $usuario->tipo_comision = $tipo_comision;
             $bandera=true;
@@ -882,7 +882,7 @@ class UsuarioController extends Controller
             $bandera=true;
         }
 
-        if ($tipo_comision2 == 'fijo' || $tipo_comision2 == 'porcentaje')
+        if ($tipo_comision2 == 'fijo' || $tipo_comision2 == 'porcentaje' || $tipo_comision2 == 'adicional')
         {
             $usuario->tipo_comision2 = $tipo_comision2;
             $bandera=true;

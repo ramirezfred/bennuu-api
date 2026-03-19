@@ -583,6 +583,10 @@ class CotizadorGenericoController extends Controller
                         'DHL',
                         'DHL',
                     ],
+                    [
+                        'TRESGUERRAS',
+                        'TresGuerras',
+                    ]
                 ];
 
                 $responseP2G = $this->_cotizarP2G(
@@ -650,6 +654,8 @@ class CotizadorGenericoController extends Controller
                         }else if($proveedor_nom == 'FedEx' && $paqueteria->FedEx == 1){
                             $paqueteria_flag = true;
                         }else if($proveedor_nom == 'DHL' && $paqueteria->DHL == 1){
+                            $paqueteria_flag = true;
+                        }else if($proveedor_nom == 'TresGuerras' && $paqueteria->TresGuerras == 1){
                             $paqueteria_flag = true;
                         }
 
@@ -752,24 +758,44 @@ class CotizadorGenericoController extends Controller
 
                 if ($padre->tipo_comision === 'fijo') {
                     $comision = $padre->comision;
-                } else {
-                    $comision = ($proveedores[$i]->precio * $padre->comision / 100);
-                }
 
-                $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->comision;
+
+                } else if ($padre->tipo_comision === 'porcentaje') {
+                    $comision = ($proveedores[$i]->precio * $padre->comision / 100);
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->precio + $proveedores[$i]->comision;
+                } else {
+                    //adicional
+                    $comision = $padre->comision;
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->precio + $proveedores[$i]->comision;
+                }
 
             }else if($request->input('type') == 'Tarima'){
 
-                if ($padre->tipo_comision === 'fijo') {
+                if ($padre->tipo_comision2 === 'fijo') {
                     $comision = $padre->comision2;
-                } else {
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->comision;
+
+                } else if ($padre->tipo_comision2 === 'porcentaje') {
                     $comision = ($proveedores[$i]->precio * $padre->comision2 / 100);
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->precio + $proveedores[$i]->comision;
+                } else {
+                    //adicional
+                    $comision = $padre->comision2;
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->precio + $proveedores[$i]->comision;
                 }
-
-                $proveedores[$i]->comision = ceil($comision);
             }
-
-            $proveedores[$i]->total = $proveedores[$i]->precio + $proveedores[$i]->comision;
 
             $proveedores[$i]->nombre_mostrar = null;
             $nombreMostrar = null;
@@ -1257,6 +1283,10 @@ class CotizadorGenericoController extends Controller
                         'DHL',
                         'DHL',
                     ],
+                    [
+                        'TRESGUERRAS',
+                        'TresGuerras',
+                    ]
                 ];
 
                 $responseP2G = $this->_cotizarP2G(
@@ -1270,7 +1300,8 @@ class CotizadorGenericoController extends Controller
                     $request->input('alto'),
                     $request->input('ancho'),
                     $request->input('largo'),
-                    $request->input('type')
+                    // $request->input('type')
+                    $request->input('tipo')
                     
                 );
 

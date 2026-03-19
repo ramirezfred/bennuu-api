@@ -198,33 +198,33 @@ class GuiasController extends Controller
         //bandera_metodo 2 link
 
         if ($guia->adjuntada == 1) {
-            $document_logo = $this->agregarImagenAPDF($guia->pdf, $guia->api);
+            // $document_logo = $this->agregarImagenAPDF($guia->pdf, $guia->api);
             return response()->json([
                 'bandera_metodo'=>2,
-                // 'pdf'=>$guia->pdf
-                'pdf'=> $document_logo
+                'pdf'=>$guia->pdf
+                // 'pdf'=> $document_logo
             ], 200);
         }
 
         if ($guia->api == 5) {
             $document = $this->generatePdf($guia->pdf);
-            $document_logo = $this->agregarImagenAPDF($document, $guia->api);
+            if($guia->proveedor == 'Estafeta'){
+                $document = $this->agregarStickerAPDF($document, $guia->api);
+            }
             return response()->json([
-                // 'bandera_metodo'=>1,
-                // 'pdf'=>$guia->pdf,
                 'bandera_metodo'=>2,
-                'pdf'=> $document_logo
+                'pdf'=> $document
             ], 200);
         }
 
         if ($guia->api == 6) {
             $document = $this->generatePdf($guia->pdf);
-            $document_logo = $this->agregarImagenAPDF($document, $guia->api);
+            // $document_logo = $this->agregarImagenAPDF($document, $guia->api);
             return response()->json([
                 // 'bandera_metodo'=>1,
                 // 'pdf'=>$guia->pdf,
                 'bandera_metodo'=>2,
-                'pdf'=> $document_logo
+                'pdf'=> $document
             ], 200);
         }
 
@@ -238,11 +238,11 @@ class GuiasController extends Controller
                 $binario = $responseCM['cargomart'];
     
                 $document = $this->generatePdfCargoMat($binario);
-                $document_logo = $this->agregarImagenAPDF($document, $guia->api);
+                // $document_logo = $this->agregarImagenAPDF($document, $guia->api);
 
                 return response()->json([
                     'bandera_metodo'=>2,
-                    'pdf'=> $document_logo
+                    'pdf'=> $document
                 ], 200);
     
             }
@@ -256,20 +256,25 @@ class GuiasController extends Controller
         }
 
         if ($guia->api == 8) {
-            $document_logo = $this->agregarImagenAPDF($guia->pdf, $guia->api);
-            return response()->json([
-                'bandera_metodo'=>2,
-                // 'pdf'=> $guia->pdf
-                'pdf'=> $document_logo
-            ], 200);
-        }
-
-        if ($guia->api == 4) {
             // $document_logo = $this->agregarImagenAPDF($guia->pdf, $guia->api);
             return response()->json([
                 'bandera_metodo'=>2,
                 'pdf'=> $guia->pdf
                 // 'pdf'=> $document_logo
+            ], 200);
+        }
+
+        if ($guia->api == 4) {
+            // $document_logo = $this->agregarImagenAPDF($guia->pdf, $guia->api);
+            if($guia->proveedor == 'Estafeta'){
+                $document = $this->procesarConAPI($guia->pdf);
+            }else{
+                $document = $guia->pdf;
+            }
+            return response()->json([
+                'bandera_metodo'=>2,
+                // 'pdf'=> $guia->pdf
+                'pdf'=> $document
             ], 200);
         }
         
@@ -365,7 +370,8 @@ class GuiasController extends Controller
         }
 
         if ($guia->api == 4) {
-            $document_logo = $this->agregarImagenAPDF($guia->pdf, $guia->api);
+            // $document_logo = $this->agregarImagenAPDF($guia->pdf, $guia->api);
+            $document_logo = $this->procesarConAPI($guia->pdf);
             return response()->json([
                 'bandera_metodo'=>2,
                 // 'pdf'=> $guia->pdf
@@ -1211,6 +1217,32 @@ class GuiasController extends Controller
         return $newPdfUrl;
     }
 
+    public function agregarStickerAPDF($pdfUrl, $api)
+    {
+        // Descargar el archivo PDF temporalmente
+        $pdfPath = storage_path('app/temp_pdf.pdf');
+        file_put_contents($pdfPath, file_get_contents($pdfUrl));
+
+        // Ruta para guardar el nuevo PDF
+        $outputDirectory = public_path('pdfs/guias_logo'); // Carpeta de salida
+        if (!file_exists($outputDirectory)) {
+            mkdir($outputDirectory, 0777, true); // Crear la carpeta si no existe
+        }
+
+        // Genera un nombre de archivo único
+        $nombreArchivo = 'pdf_' . uniqid() . '.pdf';
+
+        $newPdfPath = $outputDirectory . '/' . $nombreArchivo;
+
+        // Crear el nuevo PDF con el sticker
+        $this->procesarPDF2($pdfPath, $newPdfPath, $api);
+
+        // Retornar la URL del nuevo archivo
+        $newPdfUrl = asset('pdfs/guias_logo/'.$nombreArchivo);
+        // return response()->json(['url' => $newPdfUrl], 200);
+        return $newPdfUrl;
+    }
+
     private function procesarPDF($pdfPath, $imagePath, $outputPath, $api)
     {
         // Cargar la clase FPDF si no se carga automáticamente
@@ -1250,6 +1282,86 @@ class GuiasController extends Controller
 
         // Guardar el archivo modificado
         $pdf->Output('F', $outputPath);
+    }
+
+    private function procesarPDF2($pdfPath, $outputPath, $api)
+    {
+        if (!class_exists('FPDF')) {
+            require_once base_path('vendor/setasign/fpdf/fpdf.php');
+        }
+
+        $pdf = new FPDI();
+        $pageCount = $pdf->setSourceFile($pdfPath);
+
+        for ($pageNo = 1; $pageNo <= $pageCount; $pageNo++) {
+            $templateId = $pdf->importPage($pageNo);
+            $size = $pdf->getTemplateSize($templateId);
+
+            $pdf->AddPage($size['orientation'], [$size['width'], $size['height']]);
+            $pdf->useTemplate($templateId);
+
+            if ($pageNo === 1) {
+                // 1. Establecer el color de relleno a Blanco (RGB: 255, 255, 255)
+                $pdf->SetFillColor(255, 255, 255);
+                
+                // 2. Establecer el color de la línea a Blanco (para que no tenga borde negro)
+                $pdf->SetDrawColor(255, 255, 255);
+
+                if ($api == "4") {
+                    // Dibujar rectángulo: x, y, ancho, alto, estilo ('F' = Fill/Relleno)
+                    $pdf->Rect(4, 32, 4, 34, 'F');
+                } else {
+                    // Dibujar rectángulo: x, y, ancho, alto, estilo ('F' = Fill/Relleno)
+                    $pdf->Rect(4, 32, 4, 34, 'F');
+                }
+            }
+        }
+
+        $pdf->Output('F', $outputPath);
+    }
+
+    private function procesarConAPI($pdfPath) {
+        $apiKey = "ramirez.fred016@gmail.com_WluSHOgtakrowfwg4GGNPgKl6rb2pTceVc0hziRS2ry7hQ9cUwznzjTqH3cH5ADc";
+        
+        // 1. Subir archivo y añadir recuadro (Endpoint de PDF.co)
+        $url = "https://api.pdf.co/v1/pdf/edit/add";
+
+        // Configuración del recuadro (x, y, ancho, alto)
+        $payload = [
+            "url" => $pdfPath, // Puede ser una URL pública o tendrías que subir el archivo primero
+            "name" => "guia.pdf",
+            "inline" => true,
+            "images" => [
+                [
+                    "url"=> "https://api.bennuu.mx/images/blanco.png",
+                    "x"=> 4,
+                    "y"=> 110,
+                    "pages"=> "0",
+                    //"link"=> "www.pdf.co"
+                ]
+            ]
+        ];
+
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, [
+            "x-api-key: $apiKey",
+            "Content-Type: application/json"
+        ]);
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($payload));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        
+        $response = curl_exec($ch);
+        $result = json_decode($response);
+        curl_close($ch);
+
+        if ($result->error == false) {
+            // Descargar el archivo procesado de la URL que te da la API
+            // file_put_contents($outputPath, file_get_contents($result->url));
+            return $result->url;
+        } else {
+            // throw new \Exception("Error API: " . $result->message);
+            return $pdfPath;
+        }
     }
 
     public function eliminarGuiaPendiente(Request $request, $guia_id)

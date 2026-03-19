@@ -1008,6 +1008,10 @@ class CotizadorController extends Controller
                     'DHL',
                     'DHL',
                 ],
+                [
+                    'TRESGUERRAS',
+                    'TresGuerras',
+                ]
             ];
 
             $responseP2G = $this->_cotizarP2G(
@@ -1076,6 +1080,8 @@ class CotizadorController extends Controller
                     }else if($proveedor_nom == 'FedEx' && $paqueteria->FedEx == 1){
                         $paqueteria_flag = true;
                     }else if($proveedor_nom == 'DHL' && $paqueteria->DHL == 1){
+                        $paqueteria_flag = true;
+                    }else if($proveedor_nom == 'TresGuerras' && $paqueteria->TresGuerras == 1){
                         $paqueteria_flag = true;
                     }
 
@@ -1165,24 +1171,48 @@ class CotizadorController extends Controller
 
                 if ($padre->tipo_comision === 'fijo') {
                     $comision = $padre->comision;
-                } else {
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->comision;
+
+                } else if ($padre->tipo_comision === 'porcentaje') {
                     $comision = ($proveedores[$i]->precio * $padre->comision / 100);
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->precio + $proveedores[$i]->comision;
+                } else {
+                    //adicional
+                    $comision = $padre->comision;
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->precio + $proveedores[$i]->comision;
                 }
 
-                $proveedores[$i]->comision = ceil($comision);
 
             }else if($paquete->tipo == 'Tarima'){
 
-                if ($padre->tipo_comision === 'fijo') {
+                if ($padre->tipo_comision2 === 'fijo') {
                     $comision = $padre->comision2;
-                } else {
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->comision;
+
+                } else if ($padre->tipo_comision2 === 'porcentaje') {
                     $comision = ($proveedores[$i]->precio * $padre->comision2 / 100);
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->precio + $proveedores[$i]->comision;
+                } else {
+                    //adicional
+                    $comision = $padre->comision2;
+
+                    $proveedores[$i]->comision = ceil($comision);
+                    $proveedores[$i]->total = $proveedores[$i]->precio + $proveedores[$i]->comision;
                 }
 
-                $proveedores[$i]->comision = ceil($comision);
             }
             
-            $proveedores[$i]->total = $proveedores[$i]->precio + $proveedores[$i]->comision;
+            
 
             $api_1 = null;
             $api_2 = null;
@@ -2439,6 +2469,8 @@ class CotizadorController extends Controller
             //'D_cotizacion_id'=>'required|integer',
             'D_guardar'=>'required|boolean',
 
+            'P_descripcion'=>'required|string|min:3|max:25',
+
         ]);
         if ($validator->fails()) { 
             return response()->json(['error'=>'Error de validación',
@@ -2454,6 +2486,9 @@ class CotizadorController extends Controller
         if($pakPrepagado->count_generadas >= $pakPrepagado->count_asignadas){
             return response()->json(['error'=>'Ya has generado el total de las guías asignadas.'], 500);
         }
+
+        //Actualizar descricion
+        $pakPrepagado->descripcion = $request->input('P_descripcion');
 
         //Cotizar
         $proveedores = [];
@@ -2826,6 +2861,10 @@ class CotizadorController extends Controller
                     'DHL',
                     'DHL',
                 ],
+                [
+                    'TRESGUERRAS',
+                    'TresGuerras',
+                ]
             ];
 
             $responseP2G = $this->_cotizarP2G(
