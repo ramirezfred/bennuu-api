@@ -1420,12 +1420,12 @@ class CotizadorGenericoController extends Controller
         return response()->json([
             'message'=>$count_resultados.' servicios disponibles.',
             'servicios'=>$proveedores,
-            // 'responseTK'=>$responseTK,
+            'responseTK'=>$responseTK,
             //'resultadosTK'=>$resultadosTK,
             // 'resultadosCM'=>$resultadosCM,
             // 'responseCM'=>$responseCM,
             // 'responseMan'=>$responseMan,
-            'responseP2G'=>$responseP2G,
+            // 'responseP2G'=>$responseP2G,
         ], 200);
 
     }
