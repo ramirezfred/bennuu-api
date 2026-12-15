@@ -12,15 +12,15 @@ use DB;
 trait ApiMiEnvioTrait
 {
     //produccion
-    // private static $base_url_ME = "https://production.mienvio.mx";
-    // private static $path_ME = "/api";
-    // private static $token_ME = "guj9LMS0QcVyEIETIZXodlu1I35MKxrHdK5ChWr76Zyr8fJ8JH6viWkaa25c";
+    private static $base_url_ME = "https://production.mienvio.mx";
+    private static $path_ME = "/api";
+    private static $token_ME = "guj9LMS0QcVyEIETIZXodlu1I35MKxrHdK5ChWr76Zyr8fJ8JH6viWkaa25c";
     //token Freddy
     //private static $token_ME = "bpI560lyUBGKcmuhBUA5y8P3gxffA6cwVXt5TNgrY1414mF0iyOdMjFRr7c2";
     //pruebas
-    private static $base_url_ME = "https://dev-sandbox.mienvio.mx";
-    private static $path_ME = "/api";
-    private static $token_ME = "61FRm1k1Wxijm33K8HcWnpSy8XdcDSNktELkidhHc9cH0IEWvnZ3GCKTsvOy";
+    // private static $base_url_ME = "https://dev-sandbox.mienvio.mx";
+    // private static $path_ME = "/api";
+    // private static $token_ME = "61FRm1k1Wxijm33K8HcWnpSy8XdcDSNktELkidhHc9cH0IEWvnZ3GCKTsvOy";
 
 
     public static function _getApiMiEnvio()
